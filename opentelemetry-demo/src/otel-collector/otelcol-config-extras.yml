@@ -1,0 +1,41 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# extra settings to be merged into OpenTelemetry Collector configuration
+# do not delete this file
+
+## Example configuration for sending data to your own OTLP HTTP backend
+## Note: the spanmetrics exporter must be included in the exporters array
+## if overriding the traces pipeline.
+##
+#  exporters:
+#    otlphttp/example:
+#      endpoint: <your-endpoint-url>
+#
+#  service:
+#    pipelines:
+#      traces:
+#        exporters: [spanmetrics, otlphttp/example]
+exporters:
+  otlphttp/criblcloud:
+    endpoint: "https://default.main.elastic-nash-b065h30.cribl.cloud:20010"
+    tls:
+      insecure: false
+      insecure_skip_verify: true
+  otlphttp/cribl:
+    endpoint: "http://cribl-worker:20010"
+    tls:
+      insecure: false
+      insecure_skip_verify: true
+
+service:
+  pipelines:
+    logs:
+      exporters: [opensearch, debug, otlphttp/cribl]
+      #exporters: [opensearch, debug,  otlphttp/criblcloud, otlphttp/cribl]
+    traces:
+      exporters: [spanmetrics, otlphttp/cribl]
+      #exporters: [spanmetrics, otlphttp/criblcloud, otlphttp/cribl]
+    metrics:
+      exporters: [otlphttp/cribl]
+      #exporters: [otlphttp/criblcloud, otlphttp/crib]
