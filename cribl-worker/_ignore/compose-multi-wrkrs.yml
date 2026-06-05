@@ -1,0 +1,40 @@
+version: '3.8'
+networks:
+  lab:
+    driver: bridge
+services:
+  master:
+    image: ${CRIBL_IMAGE:-cribl/cribl:latest}
+    environment:
+      - CRIBL_DIST_MODE=master
+      - CRIBL_DIST_MASTER_URL=tcp://criblmaster@0.0.0.0:4200
+      - CRIBL_VOLUME_DIR=/opt/cribl/config-volume
+    ports:
+      - "19000:9000"
+    volumes:
+      - "$PWD/config:/opt/cribl/config-volume"
+    container_name: cribl-leader
+    networks:
+      - lab
+  workers:
+    image: ${CRIBL_IMAGE:-cribl/cribl:latest}
+    depends_on: 
+      - master
+    environment:
+      - CRIBL_DIST_MODE=worker
+      - CRIBL_DIST_MASTER_URL=tcp://criblmaster@master:4200
+    networks:
+      - lab
+    expose:
+      - 9000
+  nginx:
+    image: nginx:latest
+    volumes:
+      - $PWD/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - workers
+    ports:
+      - "7514:7514/tcp"
+      - "6514:6514/tcp"
+    networks:
+      - lab

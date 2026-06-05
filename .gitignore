@@ -1,0 +1,19 @@
+# Environment files
+.env
+.env.*
+!example.env
+!*.example.env
+
+# macOS
+.DS_Store
+
+# Docker
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+*NOTES.md
