@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(git -C /Users/rallen/git/otel remote -v)",
-      "Bash(git -C /Users/rallen/git/otel status)"
-    ]
-  }
-}
